@@ -19,7 +19,7 @@ context:
   summary: Vale-compatible English Dictionaries Project (AOO+Mozilla+others)
 
 recipe:
-  name: ${{ stem }}-split
+  name: ${{ stem }}
   version: ${{ version }}
 
 source:
