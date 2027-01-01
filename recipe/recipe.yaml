@@ -1,7 +1,8 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
 schema_version: 1
 
 context:
-  version: "2026.09.01"
+  version: "2027.01.01"
   aoomed: aoo-mozilla-en-dict
   stem: vale-spelling-${{ aoomed }}
   pkg_au: ${{ stem }}-au
@@ -18,12 +19,12 @@ context:
   summary: Vale-compatible English Dictionaries Project (AOO+Mozilla+others)
 
 recipe:
-  name: ${{ stem }}-split
+  name: ${{ stem }}
   version: ${{ version }}
 
 source:
   url: https://github.com/marcoagpinto/aoo-mozilla-en-dict/archive/${{ version }}.tar.gz
-  sha256: 68349bfc36a17bddb16f8fde63fa10f5cf82f1e6c7b21393d3389e303cf2d97d
+  sha256: 8039d5c43fb6ab458181d61e547ec8de76e675d5cd1d6d7c2f9bf5e07b28c32e
 
 build:
   number: 0
@@ -38,77 +39,90 @@ outputs:
           PKG_VERSION: ${{ version }}
           PKG_LOCALES: en_AU en_CA en_GB en_GB-oxendict en_US en_ZA
         file: write_rule.py
-    requirements: { host: ["python >=3.14"] }
+    requirements:
+      host: ["python >=${{ python_check_max }}"]
 
   - package: { name: "${{ pkg_au }}" }
     inherit: staging
     build: { files: ["${{ share_vale }}-au/**"] }
-    requirements: { run: ["${{ aoomed }}-au ${{ version }}.*"] }
+    requirements:
+      run: ["${{ aoomed }}-au ${{ version }}.*"]
     tests:
       - package_contents:
           strict: true
           files: ["${{ share_vale }}-au/${{ vale_files }}"]
-      - requirements: { run: [pytest, python >=3.14, vale] }
+      - requirements:
+          run: [pytest, "python >=${{ python_check_max }}", vale]
         script: { file: test_spelling.py }
     about: { summary: "${{ summary }} (en_AU)" }
 
   - package: { name: "${{ pkg_ca }}" }
     inherit: staging
     build: { files: ["${{ share_vale }}-ca/**"] }
-    requirements: { run: ["${{ aoomed }}-ca ${{ version }}.*"] }
+    requirements:
+      run: ["${{ aoomed }}-ca ${{ version }}.*"]
     tests:
       - package_contents:
           strict: true
           files: ["${{ share_vale }}-ca/${{ vale_files }}"]
-      - requirements: { run: [pytest, python >=3.14, vale] }
+      - requirements:
+          run: [pytest, "python >=${{ python_check_max }}", vale]
         script: { file: test_spelling.py }
     about: { summary: "${{ summary }} (en_CA)" }
 
   - package: { name: "${{ pkg_gb }}" }
     inherit: staging
     build: { files: ["${{ share_vale }}-gb/**"] }
-    requirements: { run: ["${{ aoomed }}-gb ${{ version }}.*"] }
+    requirements:
+      run: ["${{ aoomed }}-gb ${{ version }}.*"]
     tests:
       - package_contents:
           strict: true
           files: ["${{ share_vale }}-gb/${{ vale_files }}"]
-      - requirements: { run: [pytest, python >=3.14, vale] }
+      - requirements:
+          run: [pytest, "python >=${{ python_check_max }}", vale]
         script: { file: test_spelling.py }
     about: { summary: "${{ summary }} (en_GB)" }
 
   - package: { name: "${{ pkg_gb_ox }}" }
     inherit: staging
     build: { files: ["${{ share_vale }}-gb-oxendict/**"] }
-    requirements: { run: ["${{ aoomed }}-gb-oxendict ${{ version }}.*"] }
+    requirements:
+      run: ["${{ aoomed }}-gb-oxendict ${{ version }}.*"]
     tests:
       - package_contents:
           strict: true
           files: ["${{ share_vale }}-gb-oxendict/${{ vale_files }}"]
-      - requirements: { run: [pytest, python >=3.14, vale] }
+      - requirements:
+          run: [pytest, "python >=${{ python_check_max }}", vale]
         script: { file: test_spelling.py }
     about: { summary: "${{ summary }} (en_GB-oxendict)" }
 
   - package: { name: "${{ pkg_us }}" }
     inherit: staging
     build: { files: ["${{ share_vale }}-us/**"] }
-    requirements: { run: ["${{ aoomed }}-us ${{ version }}.*"] }
+    requirements:
+      run: ["${{ aoomed }}-us ${{ version }}.*"]
     tests:
       - package_contents:
           strict: true
           files: ["${{ share_vale }}-us/${{ vale_files }}"]
-      - requirements: { run: [pytest, python >=3.14, vale] }
+      - requirements:
+          run: [pytest, "python >=${{ python_check_max }}", vale]
         script: { file: test_spelling.py }
     about: { summary: "${{ summary }} (en_US)" }
 
   - package: { name: "${{ pkg_za }}" }
     inherit: staging
     build: { files: ["${{ share_vale }}-za/**"] }
-    requirements: { run: ["${{ aoomed }}-za ${{ version }}.*"] }
+    requirements:
+      run: ["${{ aoomed }}-za ${{ version }}.*"]
     tests:
       - package_contents:
           strict: true
           files: ["${{ share_vale }}-za/${{ vale_files }}"]
-      - requirements: { run: [pytest, python >=3.14, vale] }
+      - requirements:
+          run: [pytest, "python >=${{ python_check_max }}", vale]
         script: { file: test_spelling.py }
     about: { summary: "${{ summary }} (en_ZA)" }
 
@@ -123,7 +137,8 @@ outputs:
         - ${{ pin_subpackage(pkg_za, exact=True) }}
         - vale
     tests:
-      - requirements: { run: [pytest, python >=3.14] }
+      - requirements:
+          run: [pytest, "python >=${{ python_check_max }}"]
         script: { file: test_spelling.py }
 
 about:
